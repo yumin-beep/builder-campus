@@ -1,38 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172c2a"><meta name="description" content="Explore Yumin Kang’s developer portfolio: web services, AI tools, cloud deployment, games and startup teamwork.">
-<title>YUMIN CAMPUS — Yumin Kang</title>
-<link rel="canonical" href="https://yumin-beep.github.io/builder-campus/">
-<meta property="og:title" content="Yumin Kang · Builder Campus">
-<meta property="og:description" content="From idea to working software. Explore web, AI, cloud, game development and startup experience.">
-<meta property="og:url" content="https://yumin-beep.github.io/builder-campus/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>강유민 | 게임 프로그래머 포트폴리오</title>
+<meta name="description" content="강유민의 게임 8개와 서비스 5개. 직접 만드는 게임의 고양이로 골목을 걸으면서 볼 수 있음.">
+<meta name="theme-color" content="#0b1226">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23172c2a'/%3E%3Cpath d='M12 12h8l4 11 4-11h8L28 31v7h-8v-7z' fill='%23d5f564'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css?v=f77285d03294"><link rel="stylesheet" href="./rooms.css?v=e221d4cc1a1b">
-<link rel="stylesheet" href="./studio.css?v=15a232dbcace">
-<link rel="stylesheet" href="./studio-news.css?v=b4e746d64f64">
-<link rel="stylesheet" href="./campus-encounters.css?v=6f784cac5d5a">
-<link rel="stylesheet" href="./i18n.css?v=6df4103590d2">
+<meta property="og:title" content="강유민 | 게임 프로그래머 포트폴리오">
+<meta property="og:description" content="게임 8개, 서비스 5개. 고양이로 골목을 걸으면서 볼 수 있음.">
+<meta property="og:url" content="https://yumin-beep.github.io/builder-campus/">
+<meta property="og:image" content="https://yumin-beep.github.io/builder-campus/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gugi&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap">
+  <script type="module" crossorigin src="./w/index-Cas6yUyn.js"></script>
+  <link rel="stylesheet" crossorigin href="./w/index-zdTjfazm.css">
 </head>
-<body>
-<a class="skip-link" href="#project-dialog">View projects</a>
-<main id="campus">
-<div id="world" role="application" tabindex="0" aria-label="3D campus. Use arrow keys or W A S D to walk, and E to enter a nearby space. Press F to say hello to a nearby person. You can also click a building or a person."></div>
-<div id="loading" aria-live="polite"><span class="loading-car">Y</span><p>Arriving on campus…</p></div>
-<div class="vignette" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#" aria-label="Back to the campus entrance"><span class="brand-icon">Y</span><span>YUMIN<span class="brand-sub">BUILDER CAMPUS</span></span></a><nav aria-label="Main navigation"><button id="overview-button">View projects <span aria-hidden="true">↗</span></button><a href="https://github.com/yumin-beep" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><span data-language-slot></span></nav></header>
-<section class="intro" id="intro"><div class="eyebrow"><span class="tiny-square"></span> YUMIN KANG · PORTFOLIO 2026</div><h1>Build.<br><span>Together.</span></h1><p>I build software for real needs.<br>Web, AI, cloud and games.</p><button class="primary" id="explore-button">Explore the campus <span aria-hidden="true">→</span></button><div class="intro-note">Four spaces. One story of making.</div></section>
-<div id="zone-labels" aria-label="Campus spaces"><button data-zone="community" class="world-label label-community"><span class="zone-no">01</span><span>LEVEL0 CLUBHOUSE<small>Open a locker. Meet the community.</small></span><span class="label-arrow">↗</span></button><button data-zone="lab" class="world-label label-lab"><span class="zone-no">02</span><span>AI x Works Gallery<small>Step inside the making gallery.</small></span><span class="label-arrow">↗</span></button><button data-zone="arcade" class="world-label label-arcade"><span class="zone-no">03</span><span>GAME ARCADE<small>INSERT COIN · Find your next game.</small></span><span class="label-arrow">↗</span></button><button data-zone="studio" class="world-label label-studio"><span class="zone-no">04</span><span>BUILDER’S STUDIO<small>Project tapes. Favorite games. Come in.</small></span><span class="label-arrow">↗</span></button></div>
-<button class="nearby hidden" id="nearby"><kbd>E</kbd> <span></span></button>
-<aside class="map-index" aria-label="Go directly to a space"><span class="index-heading">CAMPUS DIRECTORY <span id="visit-count">0 / 4</span></span><button data-zone="community"><span class="index-number">01</span> COMMUNITY <span class="index-dot"></span></button><button data-zone="lab"><span class="index-number">02</span> AI x Works Gallery <span class="index-dot"></span></button><button data-zone="arcade"><span class="index-number">03</span> PLAYGROUND <span class="index-dot"></span></button><button data-zone="studio"><span class="index-number">04</span> BUILDER’S STUDIO <span class="index-dot"></span></button></aside>
-<div class="bottom-note"><span class="location-mark">⌖</span><span>DAEGU, KR<br><b>From idea to working software.</b></span></div>
-<footer class="controls"><span class="desktop-controls"><kbd>W</kbd><span class="arrow-keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move</span><span class="control-divider"></span><kbd>E</kbd><span>Enter</span></span><button id="reset-button" aria-label="Return the character to the starting point">↺ <span>Reset</span></button><button id="map-view">Full map</button><button id="motion-button" aria-pressed="false">Reduce motion</button></footer>
-<div class="touch-controls" aria-label="Walking controls"><button data-dir="up" aria-label="Walk forward">↑</button><button data-dir="left" aria-label="Walk left">←</button><button data-dir="down" aria-label="Walk backward">↓</button><button data-dir="right" aria-label="Walk right">→</button></div>
-<div id="fallback" hidden><h2>Explore the projects directly.</h2><p>3D is unavailable in this browser. You can still explore every project in the overview.</p><button class="primary" id="fallback-button">View projects</button></div>
-</main>
-<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><a class="small-brand" href="https://app.notion.com/p/3d2cea20cae1813bba6bd6a084a4f183" target="_blank" rel="noopener noreferrer">Yumin Kang · Project archive ↗</a><span data-language-slot></span><button id="close-dialog" aria-label="Close project overview">✕</button></div><div id="dialog-content"></div></dialog>
-<script type="module" src="./app.js?v=62a1ece65916"></script>
+<body class="at-intro">
+<canvas id="gl" tabindex="0" aria-label="3D 골목 (3D alley)"></canvas>
+<div id="ui"></div>
+<noscript><p style="padding:24px;font:16px/1.6 sans-serif">강유민, 게임 프로그래머. 이 페이지는 JavaScript가 필요함. GitHub: <a href="https://github.com/yumin-beep">github.com/yumin-beep</a></p></noscript>
 </body>
 </html>
