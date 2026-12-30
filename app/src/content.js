@@ -32,7 +32,7 @@ export const CLUB = {
 
 const P = (id, o) => ({ id, ...o });
 export const PROJECTS = [
-  P('orc', { at: 'arcade', kind: 'game', year: '2026', t: ['오크가 농사하지 말란 법 있을까?', 'Who Says Orcs Can’t Farm?'], sub: ['곡식으로 오크 떼를 버티는 농사 경영 디펜스', 'A farming defense game where grain is your only weapon'],
+  P('orc', { at: 'arcade', kind: 'game', year: '2026', t: ['오크가 농사하지 말란 법 있을까?', 'Who Says Orcs Can’t Farm?'], sub: ['곡식으로 오크 떼를 버티는 농사 경영 타이쿤', 'A farming tycoon where grain is your only weapon'],
     when: '2026.12.26 - 12.30', team: ['기획 1명, 개발 2명, 아트 4명, 사운드 1명', '1 designer, 2 programmers, 4 artists, 1 sound designer'], role: ['리드 프로그래머. 코드 구조, 시설·시장, UI, 빌드·배포', 'Lead programmer. Code structure, building and market systems, UI, builds and release'], tech: 'Unity 6.7 LTS · URP · C#', award: ['2026 Deep Dive 게임잼 Excellence in Art (2026.12.28)', 'Excellence in Art, 2026 Deep Dive Game Jam (2026.12.28)'],
     links: [['https://yuminbeep.itch.io/who-says-orcs-cant-farm', ['웹에서 플레이', 'Play in browser']]], video: 'orc', poster: 'orc-1', media: [['orc-1', ['농부를 보내 씨를 뿌리고 물을 주고 수레로 거둠', 'Farmers sow, water and cart the harvest home']], ['orc-2', ['웨이브마다 길을 따라 곡식을 가지러 오는 오크', 'Each wave, orcs come down the road for grain']], ['orc-3', ['빈 땅을 누르면 열리는 둥근 건설 메뉴', 'The build ring that opens on empty land']]],
     intro: ['농부 마을은 오크와 싸우지 못함. 오크는 창고에 곡식이 있으면 곡식을, 없으면 시민을 데려감. 농업학교를 지으면 농부를 보내 오크를 설득하고 같이 농사지을 수 있음. 10분을 버티면 이기고, 그 뒤로 무한 모드가 이어짐.', 'The village cannot fight. Orcs take grain if there is any, and villagers if there is not. Build a Farm School and you can talk orcs into farming with you. Last ten minutes to win, then keep going in Endless Mode.'],
