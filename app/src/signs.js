@@ -21,7 +21,7 @@ const lamps = (g, w, h, n, col) => { for (let i = 0; i < n; i++) for (const y of
 
 const T = (ko, en) => l => l ? en : ko;
 const CAB = {
-  cut: ['CUT THE WONDERLAND', '#c9c7c0', '#111', BH], survive: ['SURVIVE: CAT JOB', '#ffcf2e', '#15161c', BH], standoff: ['STANDOFF', '#0b2b30', '#5ff2e2', GU], purify: [T('정화의 밤', 'PURIFICATION'), '#1a0d26', '#c69bff', BH], cook: [T('요리왕천재', 'COOKING KING'), '#f2602a', '#fff3cf', BH], fate: ['FATE SHEARS', '#2a0509', '#ff5e4a', BH], derby: [T('럭키 더비', 'LUCKY DERBY'), '#0f6b3c', '#fff6b0', BH], '3c': ['3COUNTRY 2017', '#5b2f14', '#ffd98a', BH],
+  cut: ['CUT THE WONDERLAND', '#c9c7c0', '#111', BH], survive: ['SURVIVE: CAT JOB', '#ffcf2e', '#15161c', BH], orc: [T('오크가 농사를?', 'ORC FARM'), '#4a2f18', '#ffe08a', BH], standoff: ['STANDOFF', '#0b2b30', '#5ff2e2', GU], purify: [T('정화의 밤', 'PURIFICATION'), '#1a0d26', '#c69bff', BH], cook: [T('요리왕천재', 'COOKING KING'), '#f2602a', '#fff3cf', BH], fate: ['FATE SHEARS', '#2a0509', '#ff5e4a', BH], derby: [T('럭키 더비', 'LUCKY DERBY'), '#0f6b3c', '#fff6b0', BH], '3c': ['3COUNTRY 2017', '#5b2f14', '#ffd98a', BH],
 };
 const code = (g, w, h, seed = 1, c = '#0f1420') => { bg(g, w, h, c); g.fillStyle = '#1b2333'; g.fillRect(0, 0, w * .16, h); g.fillRect(0, 0, w, h * .07); const P = ['#7aa2ff', '#c3e88d', '#ffcb6b', '#89ddff', '#f78c6c', '#8a94ad']; let r = seed * 97; const R = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 18; i++) { let x = w * (.19 + .035 * Math.floor(R() * 4)); const y = h * (.12 + i * .048); if (R() < .12) continue; for (let k = 0; k < 2 + R() * 4; k++) { const q = w * (.03 + R() * .13); g.fillStyle = P[Math.floor(R() * 6)]; g.fillRect(x, y, q, h * .02); x += q + w * .012; if (x > w * .9) break; } } for (let i = 0; i < 9; i++) { g.fillStyle = '#4c5877'; g.fillRect(w * .02, h * (.12 + i * .06), w * (.05 + R() * .07), h * .018); } };
 
@@ -31,7 +31,7 @@ const D = {
     bg(g, w, h, '#0c0a1c'); g.strokeStyle = '#36d6ff'; g.lineWidth = h * .025; rr(g, h * .13, h * .15, w - h * .26, h * .7, h * .14); g.stroke(); lamps(g, w, h, 46, '#ff6fb5');
     const t = l ? 'YUMIN ARCADE' : '유민오락실', C = ['#ff5f9e', '#ffd23f', '#4fe3c1', '#ff8a3c', '#7fb2ff']; g.font = `${h * .7}px ${BH}`; g.textBaseline = 'middle'; g.textAlign = 'center'; const st = l ? h * .56 : h * .98, x0 = w / 2 - (t.length - 1) * st / 2;
     [...t].forEach((k, i) => { g.fillStyle = C[i % 5]; g.shadowColor = C[i % 5]; g.shadowBlur = h * .18; g.fillText(k, x0 + i * st, h * .53); g.shadowBlur = 0; });
-    const sx = t.length * st / 2 + h * .2; g.fillStyle = '#fff3c9'; line(g, l ? '8 GAMES' : '게임 8대', w / 2 - sx - (w / 2 - sx) * .46, h * .53, (w / 2 - sx) * .62, h * .36, BH); line(g, l ? 'NO COINS' : '동전 필요 없음', w / 2 + sx + (w / 2 - sx) * .46, h * .53, (w / 2 - sx) * .66, h * .36, BH);
+    const sx = t.length * st / 2 + h * .2; g.fillStyle = '#fff3c9'; line(g, l ? '9 GAMES' : '게임 9대', w / 2 - sx - (w / 2 - sx) * .46, h * .53, (w / 2 - sx) * .62, h * .36, BH); line(g, l ? 'NO COINS' : '동전 필요 없음', w / 2 + sx + (w / 2 - sx) * .46, h * .53, (w / 2 - sx) * .66, h * .36, BH);
   },
   club: (g, w, h, l) => { bg(g, w, h, '#f7f3e8'); g.fillStyle = '#d8322a'; g.fillRect(0, 0, w * .335, h); g.fillStyle = '#fff'; line(g, 'LEVEL0', w * .168, h * .52, w * .28, h * .56, GU); g.fillStyle = '#1b2230'; line(g, l ? 'GAME DEV CLUB' : '게임개발연구동아리', w * .667, h * .52, w * .61, h * .5, BH); },
   level0: (g, w, h) => { bg(g, w, h, '#1b1118'); neon(g, 'LEVEL0', w / 2, h * .52, w * .88, h * .66, GU, '#ff8a4a'); },
@@ -68,14 +68,14 @@ Object.entries({ widget: ['데스크바스', 'DESKBAS'], ongeul: ['온글', 'ON-
 for (const k in CAB) D['cab_' + k] = (g, w, h, l) => { const [t, b, c, f] = CAB[k]; bg(g, w, h, b); g.fillStyle = c; g.shadowColor = c; g.shadowBlur = h * .1; line(g, typeof t === 'function' ? t(l) : t, w / 2, h * .53, w * .9, h * .7, f); };
 
 const PHO = { club1: 'club-dgjam', club2: 'club-vote', club3: 'club-outdoor', club4: 'club-booth', club5: 'club-work', club6: 'club-playx4', poster: 'club-poster', poster2: 'club-art', arc1: 'fate-1', arc2: 'cut-3', aw1: 'award-deskbas', aw2: 'award-du', aw3: 'award-league', aw4: 'award-pitch', aw5: 'award-team', work1: 'club-group' };
-const SCR = { survive: 'survive-3', cut: 'cut-3', standoff: 'standoff-2', purify: 'purify-1', cook: 'cook-1', fate: 'fate-1', derby: 'derby-1', '3c': 'c3-1', billboard: 'survive-1', widget: 'widget-2', ongeul: 'ongeul-1', babsang: 'babsang-1', stay: 'stay-1', club: 'club-discord' };
+const SCR = { survive: 'survive-3', cut: 'cut-3', orc: 'orc-1', standoff: 'standoff-2', purify: 'purify-1', cook: 'cook-1', fate: 'fate-1', derby: 'derby-1', '3c': 'c3-1', billboard: 'survive-1', widget: 'widget-2', ongeul: 'ongeul-1', babsang: 'babsang-1', stay: 'stay-1', club: 'club-discord' };
 const SCRD = {
   club2: (g, w, h) => code(g, w, h, 5), work: (g, w, h) => code(g, w, h, 11, '#101a17'),
   counter: (g, w, h, l) => { bg(g, w, h, '#0c1a2c'); g.fillStyle = '#9fd0ff'; line(g, l ? 'TODAY' : '오늘 손님', w / 2, h * .3, w * .8, h * .22, DH); g.fillStyle = '#fff'; line(g, l ? '1 cat' : '고양이 1', w / 2, h * .66, w * .8, h * .36, BH); },
   ncp: (g, w, h) => { bg(g, w, h, '#04120c'); g.fillStyle = '#7dffc0'; ['$ curl /api/posts', 'nginx     web   ok', 'lb        ->    was', 'express   jwt   ok', 'kms       decrypt', 'mysql     rows  ok', '200 OK'].forEach((t, i) => line(g, t, w * .07, h * (.13 + i * .125), w * .86, h * .085, 'ui-monospace, Menlo, monospace', { align: 'left', weight: 600 })); },
   office: (g, w, h, l) => { bg(g, w, h, '#f6f8fc'); g.fillStyle = '#16233f'; g.fillRect(0, 0, w, h * .14); g.fillStyle = '#fff'; line(g, l ? 'Applicant' : '지원자 정보', w * .05, h * .075, w * .5, h * .075, PR, { align: 'left', weight: 800 }); img('face-forced_smile').then(i => i && cover(g, i, w * .07, h * .27, h * .52, h * .52)); g.strokeStyle = '#16233f'; g.lineWidth = 3; g.strokeRect(w * .07, h * .27, h * .52, h * .52); g.fillStyle = '#16233f'; line(g, l ? 'Kang Yumin' : '강유민', w * .46, h * .36, w * .48, h * .16, BH, { align: 'left' }); line(g, l ? 'Game programmer' : '게임 프로그래머', w * .46, h * .54, w * .48, h * .085, PR, { align: 'left', weight: 700 }); g.fillStyle = '#d8322a'; line(g, l ? 'Interview in progress' : '면접 중', w * .46, h * .7, w * .48, h * .075, PR, { align: 'left', weight: 800 }); },
 };
-const CRT = new Set(['survive', 'cut', 'standoff', 'purify', 'cook', 'fate', 'derby', '3c']);
+const CRT = new Set(['survive', 'cut', 'orc', 'standoff', 'purify', 'cook', 'fate', 'derby', '3c']);
 
 const SVS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1. ); }';
 const SFS = `varying vec2 vUv; uniform sampler2D map; uniform vec2 cr; uniform float k, crt, t, on, led;

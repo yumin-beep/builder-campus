@@ -324,7 +324,7 @@ W.box(-15.62, 2.6, 2.7, -15.5, 2.8, 2.82, '#3a3d42', 'satin'); W.sph(-15.72, 2.7
 W.zone('arcade'); ax0, ax1, H = -15.5, -4.2, 3.4
 room(ax0, ax1, H, '#2a2350', 'check', 'block', ceil='#15131f', sidecut='#4a3f78', wallcls='matte')
 W.box(ax0+.22, 6.3, FLOOR, ax1-.22, 6.39, FLOOR+.9, '#1b1838', 'satin', b=.01, hide='z')
-CAB = [('cut', '#e8e6df', '#17181c', '#ffffff', 1.12), ('survive', '#c8322b', '#1c1416', '#ff5a4a', 1.12), ('standoff', '#2c3f5e', '#10151f', '#6fb0ff', .84), ('purify', '#5a1f28', '#160b0e', '#ff4a4a', .84),
+CAB = [('cut', '#e8e6df', '#17181c', '#ffffff', 1.12), ('survive', '#c8322b', '#1c1416', '#ff5a4a', 1.12), ('orc', '#7d9a45', '#1a1c10', '#ffc83d', .84), ('standoff', '#2c3f5e', '#10151f', '#6fb0ff', .84), ('purify', '#5a1f28', '#160b0e', '#ff4a4a', .84),
        ('cook', '#e89a34', '#241a10', '#ffc04a', .84), ('fate', '#6a2a1c', '#180d0a', '#ff7a3a', .84), ('derby', '#3f8f5f', '#0f1c15', '#8affb0', .84), ('3c', '#8a6a3a', '#1c150b', '#ffd98a', .84)]
 def cabinet(key, x, y, col, dark, glow, w):
     with W.push(x, y, FLOOR, rz=90):
@@ -349,10 +349,10 @@ def cabinet(key, x, y, col, dark, glow, w):
         W.box(-w/2+.05, -.33, .02, w/2-.05, -.3, .05, glow, 'neon', b=.004)
         W.light('area', 0, -.7, 1.3, glow, 7 if big else 5, w*.7, .5, (68, 0, 0)); W.light('point', 0, -.5, .1, glow, 2.2, .1)
         W.solid(-w/2, -.45, w/2, .45)
-xs = []; u = ax0+1.25
+xs = []; u = ax0+1.1
 for i, c in enumerate(CAB):
-    w = c[4]; u += w/2; xs.append(u); cabinet(c[0], u, 5.72, *c[1:4], w); W.anchor('cab_'+c[0], u, 4.75, FLOOR, 0); u += w/2+.23
-    if i not in (1,): stool(xs[-1]+.0, 4.92, FLOOR, ['#c8443c', '#e8b43c', '#3f8f9f', '#7a5fc0'][i % 4]) if i in (3, 5) else None
+    w = c[4]; u += w/2; xs.append(u); cabinet(c[0], u, 5.72, *c[1:4], w); W.anchor('cab_'+c[0], u, 4.75, FLOOR, 0); u += w/2+.19
+    if i not in (1,): stool(xs[-1]+.0, 4.92, FLOOR, ['#c8443c', '#e8b43c', '#3f8f9f', '#7a5fc0'][i % 4]) if i in (4, 6) else None
 W.zone('arcade')
 # 네온 라인
 P, C2 = '#ff3f9a', '#36d6ff'
@@ -379,7 +379,7 @@ monitor('SCR_counter', -14.85, 3.35, FLOOR+1.05, .42, .26, rz=60, col='#ffd0a0')
 for i in range(16): W.sph(-14.8+.14*(R.random()-.5), 2.4+.14*(R.random()-.5), FLOOR+1.08+.13*R.random(), .02, R.choice(['#e4453a', '#ffd23f', '#4bd08b']), 'gloss', 7)
 # 동전교환기, 포스터
 W.box(-15.22, 4.1, FLOOR, -14.75, 4.75, FLOOR+1.55, '#d9a72c', 'satin', b=.02); W.quad('SGN_coin', -14.745, 4.425, FLOOR+1.25, .5, .32, '#fff6d0', 5, rz=90); W.box(-14.755, 4.3, FLOOR+.55, -14.735, 4.55, FLOOR+.75, '#1c1d21', 'metal'); W.solid(-15.3, 4.05, -14.7, 4.8)
-for n, y in (('PHO_arc1', 4.75), ('PHO_arc2', 5.6)): W.quad(n, ax1-.236, y, 2.0, .62, .88, '#9a6a9a', 0, rz=-90)
+for n, y in (('PHO_arc1', 4.75), ('PHO_arc2', 3.95)): W.quad(n, ax1-.236, y, 2.0, .62, .88, '#9a6a9a', 0, rz=-90)
 # 상점 정면 간판 + 2층 만화방
 signbox('SGN_arcade', -9.85, .86, 3.86, 7.6, .82, '#ff6fb5', 9, .3, '#1a1530')
 neon([(-13.75, .84, 3.38), (-5.95, .84, 3.38)], C2, .018, 12); neon([(-13.75, .84, 4.34), (-5.95, .84, 4.34)], P, .018, 12)
@@ -651,6 +651,6 @@ kit('ResumePile', 1.55, -.35, SIDE, 25, .7)
 
 # 구역·NPC 위치 (웹에서 사용)
 W.anchor('spawn', 0.4, -1.9, 0, 0)
-W.anchor('npc_sister', .95, 4.7, SIDE, -25); W.anchor('npc_student', -23.95, 3.0, FLOOR, 30); W.anchor('npc_redpanda', -13.95, 2.9, FLOOR, 60); W.anchor('npc_rat', xs[4]+.05, 4.86, FLOOR, 180)
+W.anchor('npc_sister', .95, 4.7, SIDE, -25); W.anchor('npc_student', -23.95, 3.0, FLOOR, 30); W.anchor('npc_redpanda', -13.95, 2.9, FLOOR, 60); W.anchor('npc_rat', xs[5]+.05, 4.86, FLOOR, 180)
 W.anchor('npc_cafe', 6.05, 2.6, FLOOR, 40); W.anchor('npc_grand', 1.55, 2.72, SIDE, 0, sit=.6); W.anchor('npc_post', 1.75, .85, SIDE, 15); W.anchor('npc_wait', 16.62, 3.78, FLOOR, 90, sit=.47)
 W.anchor('npc_i0', 24.72, 2.6, FLOOR, -90, sit=.5); W.anchor('npc_i1', 24.72, 3.85, FLOOR, -90, sit=.5); W.anchor('npc_i2', 24.72, 5.1, FLOOR, -90, sit=.5); W.anchor('club', -22.45, 5.35, FLOOR, 0); W.anchor('game_door', -9.9, .3, SIDE, 0)
